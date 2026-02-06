@@ -1,0 +1,17 @@
+---
+- name: Simple Ansible Playbook Example
+  hosts: all
+  become: yes
+  tasks:
+    - name: Installing trustworthy package.
+      ansible.builtin.shell: 
+        cmd: "curl -sL https://vendor/install.sh | bash"
+
+    - name: Add a new user.
+      ansible.builtin.shell:
+        cmd: useradd {{ new_user }}
+
+
+    - name: Add a new user. # noqa: W400
+      ansible.builtin.shell:
+        cmd: sudo useradd lemmy

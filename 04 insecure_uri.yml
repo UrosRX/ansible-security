@@ -1,0 +1,23 @@
+---
+- name: Simple Ansible Playbook Example
+  hosts: all
+  tasks:
+    - name: Check that you can connect (GET) to a page and it returns a status 200
+      ansible.builtin.uri:
+        url: http://www.example.com
+
+    - name: Ignore certificate validation.
+      ansible.builtin.uri:
+        url: https://repo.example.com/pkg
+        validate_certs: false
+
+    - name: Let's checkout code from Git.
+      ansible.builtin.git:
+        repo: 'https://github.com/xlab-steampunk/ansible-website'
+        dest: /opt/ansible-website
+        version: HEAD
+
+    - name: Let's checkout code from Git.
+      ansible.builtin.git:
+        repo: 'https://github.com/xlab-steampunk/ansible-website'
+        dest: /opt/ansible-website2

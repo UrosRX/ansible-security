@@ -1,0 +1,58 @@
+---
+- name: Simple Ansible Playbook Example
+  hosts: all
+  become: true
+  vars:
+    my_password: password
+  tasks:
+    - name: Create a user
+      sensu.sensu_go.user:
+        auth:
+          url: http://localhost:8080
+        name: awesome_username
+        password: hidden_password
+        groups:
+          - dev
+          - prod
+      no_log: true
+
+    - name: Create a new Linux user
+      ansible.builtin.user:
+        name: new_linux_user
+        state: present
+        password: "{{ my_password }}"
+      no_log: true
+
+    - name: Manage SLB
+      community.general.a10_server:
+        host: a10.mydomain.com
+        username: myadmin
+        password: mypassword
+        partition: mypartition
+        server_name: test
+        server_ip: 1.1.1.100
+        server_ports:
+          - port_num: 8080
+            protocol: tcp
+          - port_num: 8443
+            protocol: TCP
+      no_log: true
+
+    - name: Copy secret file.
+      ansible.builtin.copy:
+        content: "{{ private_key }}"
+        dest: /etc/app/id_rsa
+        mode: '0644'
+
+    - name: add admin user.
+      ansible.builtin.shell:
+        cmd: "adduser admin && echo '{{ pw }}' | passwd --stdin admin"
+
+    - name: Configure S3 buckets.
+      amazon.aws.s3_bucket:
+        name: my_bucket
+        public_access:
+          block_public_acls: false
+          ignore_public_acls: false
+        encryption: 'none'
+

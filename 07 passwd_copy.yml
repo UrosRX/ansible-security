@@ -1,0 +1,9 @@
+---
+- name: Simple Ansible Playbook Example
+  hosts: all
+  become: yes
+  tasks:
+    - name: Copy passwd file.
+      ansible.builtin.copy:
+        src: /etc/passwd
+        dest: /home/user/passwd

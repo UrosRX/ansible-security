@@ -1,0 +1,29 @@
+---
+- name: Simple Ansible Playbook Example
+  hosts: all
+  become: true
+  tasks:
+    - name: open some port.
+      amazon.aws.ec2_security_group:
+        name: web“
+        rules:
+          - proto: tcp
+            from_port: 22
+            to_port: 22
+            cidr_ip: 0.0.0.0/0
+
+
+    - name: (BAD) Open SSH to everyone in public zone
+      ansible.posix.firewalld:
+        service: ssh
+        zone: public
+        state: enabled
+        permanent: true
+        immediate: true
+
+    - name: (BAD) Add world source to public zone
+      ansible.posix.firewalld:
+        source: 0.0.0.0/0
+        zone: public
+        state: enabled
+        permanent: true

@@ -1,0 +1,15 @@
+---
+- name: Simple Ansible Playbook Example
+  hosts: all
+  become: yes
+  tasks:
+    - name: Ensure auditd running
+      ansible.builtin.service: 
+        name: auditd
+        state: started
+      ignore_errors: yes
+
+    - name: Change user's group
+      ansible.builtin.user:
+        name: ops
+        groups: wheel

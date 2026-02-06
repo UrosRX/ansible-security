@@ -1,0 +1,27 @@
+---
+- name: Simple Ansible Playbook Example
+  hosts: all
+  become: yes
+  tasks:
+    - name: Copy private key.
+      ansible.builtin.copy:
+        src: "{{ key_content }}"
+        dest: ~/.ssh/id_rsa
+        mode: 0777
+
+
+    - name: Copy AWS credentials.
+      ansible.builtin.copy:
+        src: "{{ aws_credentials }}"
+        dest: ~/.aws/credentials
+        mode: 0600
+
+    - name: Let's open /etc/shadow to the world.
+      ansible.builtin.file:
+        path: /etc/shadow
+        mode: 0777
+
+    - name: Update file mode for my private key.
+      ansible.builtin.file:
+        path: ~/.ssh/id_dsa
+        mode: "0640"
