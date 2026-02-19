@@ -1,0 +1,24 @@
+---
+- name: Run distro-specific post tasks (CentOS)
+  block:
+    - name: Make sure firewalld is started
+      ansible.builtin.service:
+        name: firewalld
+        state: started
+        enabled: true
+
+    - name: Whitelist services
+      ansible.posix.firewalld:
+        service: "{{ item }}"
+        permanent: true
+        immediate: true
+        state: enabled
+      loop:
+        - ssh
+        - http
+        - https
+
+    - name: Disable selinux  # sorry
+      ansible.posix.selinux:
+        state: disabled
+  when: ansible_distribution == "CentOS"
